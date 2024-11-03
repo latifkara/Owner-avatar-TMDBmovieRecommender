@@ -17,20 +17,30 @@ function Banner() {
       .catch((error) => console.log(error));
   }, []);
 
-  const hangleSlideChange = async (id) => {
-    console.log(id);
-    let movieService = new MovieService();
-    const newMovies = movies.slice(0, 20).map(movie=>{
-      movie.active = false;
-      if (movie.id===id) {
-        movie.active = true;
-        movieService.getMovies(movie);
 
-      }
+  const handleSlideChange = async (id) => {
+    console.log("movie :: ",movies);
+    let movieService = new MovieService();
+  
+    // Update movies array with the active movie
+    const newMovies = movies.slice(0, 20).map((movie) => {
+      movie.active = movie.id === id;
       return movie;
     });
+    
     setMovies(newMovies);
-  };
+
+    const activeMovie = newMovies.find((movie) => movie.id === id);
+
+    if (activeMovie) {
+      try {
+        console.log("Movie: ",activeMovie);
+        const response = await movieService.postMovies(activeMovie);
+      } catch (error) {
+        console.error("Error posting movie:", error);
+      }
+    }
+  }
 
   return (
     <div className="banner">
@@ -55,7 +65,7 @@ function Banner() {
         ))}
 
       {movies && movies.length > 0 && (
-        <MovieSwiper slides={movies} slideChange={hangleSlideChange} />
+        <MovieSwiper slides={movies} slideChange={handleSlideChange} />
       )}
     </div>
   );

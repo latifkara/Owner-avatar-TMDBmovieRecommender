@@ -36,7 +36,7 @@ class movieService {
     return fetchMovies();
   }
 
-  postMovies() {
+  postMovies(movieData) {
     const axiosInstance = axios.create({
       baseURL: "http://localhost:8000/api",
       headers: {
@@ -48,10 +48,8 @@ class movieService {
     axiosInstance.interceptors.request.use(
       (config) => {
         const token = localStorage.getItem("access_token");
-        console.log("token: " + token);
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
-          console.log("config: " + JSON.stringify(config));
         }
         return config;
       },
@@ -59,26 +57,18 @@ class movieService {
         return Promise.reject(error);
       }
     );
-
     // POST method to send movie data
-    const postMovie = async (movieData) => {
+    const postMovie = async () => {
       try {
-        const response = await axiosInstance.post("/movie", movieData);
+        const response = await axiosInstance.post("/movie/", movieData);
         return response;
       } catch (error) {
         return error.response ? error.response.data : "Error posting movie data";
       }
     };
 
-    // Example movie data
-    const movieData = {
-      title: "Inception",
-      movie_id: 12345,
-      rating: 9.0,
-    };
-
     // Call the postMovie method with example data
-    return postMovie(movieData);
+    return postMovie();
 }
 
   /*
