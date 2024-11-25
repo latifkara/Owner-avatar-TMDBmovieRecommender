@@ -13,7 +13,7 @@ function Banner() {
     let movieService = new MovieService();
     movieService
       .getMovies()
-      .then((result) => setMovies(result.data))
+      .then((result) => setMovies(result.data), console.log("movies use affect:", movies))
       .catch((error) => console.log(error));
   }, []);
 
@@ -29,7 +29,7 @@ function Banner() {
     });
     
     setMovies(newMovies);
-
+    console.log("movie in view:", movies)
     const activeMovie = newMovies.find((movie) => movie.id === id);
 
     if (activeMovie) {
