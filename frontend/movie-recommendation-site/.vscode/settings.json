@@ -1,0 +1,8 @@
+{
+    "codegpt.apiBaseUrl": "http://localhost:11500/v1",
+    "CodeGPT.apiKey": "Ollama",
+    "editor.defaultFoldingRangeProvider": null,
+    "editor.defaultFormatter": null,
+    "msbuildProjectTools.logging.seq.apiKey": "AIzaSyAxkT_fPF2jGGOBdCBFii7SJd4jJUmIOLU"
+
+}
