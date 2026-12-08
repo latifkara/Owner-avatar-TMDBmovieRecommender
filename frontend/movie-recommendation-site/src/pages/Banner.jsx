@@ -6,7 +6,7 @@ import MovieDate from "../components/MovieDate";
 import PlayBtn from "../components/PlayBtn";
 import MovieSwiper from "../components/MovieSwiper";
 
-function Banner() {
+function Banner({ onRecommendations }) {
   console.log("Banner Page");
   const [movies, setMovies] = useState([]);
 
@@ -14,7 +14,7 @@ function Banner() {
     const fetchMovies = async () => {
       try {
         const result = await MovieService.getMovies();
-        setMovies(result.data);  // Update state with the fetched data
+        setMovies(Array.isArray(result?.data) ? result.data : []);
       } catch (error) {
         console.error(error);  // Log errors
         // Optionally, display an error message to the user
@@ -41,6 +41,9 @@ function Banner() {
       try {
         const response = await MovieService.postMovies(activeMovie);
         console.log("Movie posted successfully:", response);
+        if (onRecommendations && Array.isArray(response?.recommendations)) {
+          onRecommendations(response.recommendations);
+        }
       } catch (error) {
         console.error("Error posting movie:", error);
       }

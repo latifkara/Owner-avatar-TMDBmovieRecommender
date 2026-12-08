@@ -25,7 +25,7 @@ class MovieService {
 
   async getMovies() {
     try {
-      const response = await this.axiosInstance.get("/movies");
+      const response = await this.axiosInstance.get("/movies/", { params: { limit: 20 } });
       console.log("response: ", response)
       return response;
     } catch (error) {

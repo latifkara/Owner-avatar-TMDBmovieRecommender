@@ -2,10 +2,10 @@ import React from "react";
 import "./main.css";
 import Schedule from "./Schedule";
 
-function Main() {
+function Main({ recommendations }) {
   return (
     <main>
-      <Schedule />
+      <Schedule recommendations={recommendations} />
     </main>
     //
   );

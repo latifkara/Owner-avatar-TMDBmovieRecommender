@@ -1,0 +1,12 @@
+
+.recommendation-card img {
+  border-radius: 10px;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.recommendation-card p,
+.recommendation-card small {
+  color: #fff;
+}
