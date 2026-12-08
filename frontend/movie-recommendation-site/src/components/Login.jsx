@@ -29,7 +29,7 @@ function Login(props) {
       props.history.push("/Home");
       // Redirect or update UI after successful login
     } catch (err) {
-      setError(err.response ? err.response.data : "Login failed");
+      setError(err.response?.data?.detail || "Login failed");
     }
   };
 
